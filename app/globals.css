@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --font-slab: var(--font-outfit), Georgia, serif;
+  --font-sans: var(--font-google-sans-flex), Arial, sans-serif;
+  --theme-hue: 265;
+
+  color-scheme: light;
+  --body: hsl(var(--theme-hue) 15% 91%);
+  --background: hsl(var(--theme-hue) 29% 95%);
+  --content: hsl(var(--theme-hue) 56% 98%);
+  --foreground: hsl(var(--theme-hue) 28% 15%);
+  --muted: hsl(var(--theme-hue) 17% 37%);
+  --border: hsl(var(--theme-hue) 29% 87%);
+  --accent: hsl(var(--theme-hue) 45% 53%);
+  --accent-primary: hsl(var(--theme-hue) 49% 37%);
+  --accent-muted: hsl(var(--theme-hue) 37% 67%);
+  --active: hsl(var(--theme-hue) 45% 53% / 12%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --body: hsl(var(--theme-hue) 24% 6%);
+  --background: hsl(var(--theme-hue) 25% 9%);
+  --content: hsl(var(--theme-hue) 24% 14%);
+  --foreground: hsl(var(--theme-hue) 48% 96%);
+  --muted: hsl(var(--theme-hue) 21% 75%);
+  --border: hsl(var(--theme-hue) 21% 26%);
+  --accent: hsl(var(--theme-hue) 59% 81%);
+  --accent-primary: hsl(var(--theme-hue) 77% 82%);
+  --accent-muted: hsl(var(--theme-hue) 31% 56%);
+  --active: hsl(var(--theme-hue) 59% 81% / 14%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --body: hsl(var(--theme-hue) 24% 6%);
+    --background: hsl(var(--theme-hue) 25% 9%);
+    --content: hsl(var(--theme-hue) 24% 14%);
+    --foreground: hsl(var(--theme-hue) 48% 96%);
+    --muted: hsl(var(--theme-hue) 21% 75%);
+    --border: hsl(var(--theme-hue) 21% 26%);
+    --accent: hsl(var(--theme-hue) 59% 81%);
+    --accent-primary: hsl(var(--theme-hue) 77% 82%);
+    --accent-muted: hsl(var(--theme-hue) 31% 56%);
+    --active: hsl(var(--theme-hue) 59% 81% / 14%);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-body: var(--body);
+  --color-content: var(--content);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-muted: var(--accent-muted);
+  --color-active: var(--active);
+  --font-sans: var(--font-sans);
+  --font-slab: var(--font-slab);
+}
+
+html {
+  @apply bg-body text-foreground min-h-full scroll-smooth;
+  scrollbar-color: var(--muted) var(--background);
+  scrollbar-gutter: stable;
+}
+
+body {
+  caret-color: var(--accent-primary);
+}
+
+.theme-toggle-icon {
+  @apply hidden;
+}
+
+:root[data-theme-mode='automatic'] .theme-toggle-icon-automatic,
+:root[data-theme-mode='light'] .theme-toggle-icon-dark,
+:root[data-theme-mode='dark'] .theme-toggle-icon-light {
+  @apply block;
+}
+
+:root[data-theme-changing],
+:root[data-theme-changing] * {
+  transition: none !important;
+}
+
+@layer base {
+  button,
+  a,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ANIMATIONS */
+
+.select-list-wrapper {
+  @apply pointer-events-none hidden opacity-0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply duration-0;
+  }
+
+  &[data-open='true'] {
+    @apply pointer-events-auto block opacity-100;
+
+    @starting-style {
+      @apply opacity-0;
+    }
+  }
+}
+
+.tooltip-wrapper {
+  @apply pointer-events-none hidden opacity-0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply duration-0;
+  }
+
+  &[data-open='true'] {
+    @apply block opacity-100;
+
+    @starting-style {
+      @apply opacity-0;
+    }
+  }
+}
+
+/* A11Y */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Input overwrites */
+
+.record-search-input::-webkit-search-cancel-button,
+.record-search-input::-ms-clear {
+  @apply hidden;
+}
